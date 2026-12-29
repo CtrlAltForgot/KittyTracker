@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e9">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="A little cat diary and a way to reach my family if you find me.">
+  <title>The Cat Post</title>
+  <link rel="icon" href="/cat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/public.css">
+  <script defer src="/public.js"></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="wordmark" href="#top"><img src="/cat.svg" width="46" height="40" alt="">The Cat Post</a>
+    <nav aria-label="Main">
+      <a class="nav-diary" href="#diary">My diary</a>
+      <a href="#found" class="button dark">Found me?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v14H4V5zM4 6l8 7 8-7"/></svg></a>
+    </nav>
+  </header>
+  <div class="notice" id="offline" role="status" hidden>Couldn’t refresh this page. <button id="retry" type="button">Try again</button></div>
+  <noscript><p class="notice">Turn on JavaScript to see my profile and message my family.</p></noscript>
+  <a href="#found" id="lost" class="notice" hidden>My family is looking for me. <u>Send a sighting</u> →</a>
+  <main>
+    <section class="hero wrap" aria-labelledby="greeting">
+      <div class="intro">
+        <div class="eyebrow"><svg viewBox="0 0 32 29" aria-hidden="true"><ellipse cx="5" cy="12" rx="3.6" ry="5" transform="rotate(-22 5 12)"/><ellipse cx="12" cy="6" rx="3.6" ry="5"/><ellipse cx="21" cy="6" rx="3.6" ry="5"/><ellipse cx="28" cy="12" rx="3.6" ry="5" transform="rotate(22 28 12)"/><path d="M16 13c-5 0-14 11-8 14 3 2 6-1 8-1s6 3 9 1c6-3-3-14-9-14"/></svg>One cat’s adventures</div>
+        <h1 id="greeting"><span id="hello">Oh, hi</span> <em id="name">there!</em></h1>
+        <p class="bio" id="bio">I have a family and a very busy schedule. If you’ve spotted me, let my people know.</p>
+        <div class="actions">
+          <a href="#found" class="button orange">Contact my family <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a href="#diary" class="diary-link">Read my diary</a>
+        </div>
+      </div>
+      <figure id="portrait">
+        <img src="/garden.svg" class="garden" width="620" height="500" alt="Illustration of a tabby in a flower garden">
+        <a id="full-photo" target="_blank" rel="noopener" aria-label="Open my full photo in a new tab"><img id="photo" alt="My photo" hidden></a>
+      </figure>
+    </section>
+    <section class="wrap diary" id="diary" aria-labelledby="diary-title">
+      <div class="section-heading">
+        <h2 id="diary-title">My diary<span>.</span></h2>
+        <a id="social" class="profile" href="https://x.com/" target="_blank" rel="noopener noreferrer" hidden></a>
+      </div>
+      <aside id="stats" hidden>
+        <div><h3>A week in paws</h3><small>Seven days of reports, delayed by a day.</small></div>
+        <dl>
+          <div><dt>Outings</dt><dd id="outings"></dd></div>
+          <div><dt>Repeat visits</dt><dd id="returns"></dd></div>
+          <div><dt>With pauses</dt><dd id="pauses"></dd></div>
+        </dl>
+      </aside>
+      <div id="entries" aria-busy="true"></div>
+      <p id="empty" class="empty" hidden>No entries yet. Typing is hard with paws.</p>
+      <button class="button more" id="more" type="button" hidden>Read older entries ↓</button>
+    </section>
+    <section id="found" aria-labelledby="found-title">
+      <div class="wrap report">
+        <div class="instructions">
+          <div class="mini"><a id="mini-photo" target="_blank" rel="noopener" aria-label="Open my full photo in a new tab"><img id="found-photo" width="76" height="76" alt="" src="/cat.svg"></a><div><div id="found-name">The Cat Post</div><p id="description" hidden></p></div></div>
+          <h2 id="found-title">Spotted me?</h2>
+          <p id="finder">Please tell my family when and where you saw me, and whether I look hurt or need help.</p>
+          <p id="contact" hidden></p>
+          <p class="safety">If I look injured, please contact a local vet or animal rescue right away. My family may take a while to see your message.</p>
+        </div>
+        <div class="form-box">
+          <form id="report" method="post" action="/api/found">
+            <label for="message">What happened?</label>
+            <textarea id="message" name="message" rows="4" maxlength="1200" placeholder="Where and when you saw me, how I looked…" required></textarea>
+            <label for="reply">Your phone number or email</label>
+            <input id="reply" name="reply" type="text" autocapitalize="off" spellcheck="false" maxlength="160" required>
+            <div hidden><label for="website">Leave this blank</label><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
+            <p class="privacy">Only my family can read your message and contact details. Reports are deleted after 30 days.</p>
+            <p id="error" role="alert" hidden></p>
+            <button class="button dark" id="send" type="submit" disabled>Send a private message</button>
+          </form>
+          <div id="thanks" role="status" tabindex="-1" hidden>
+            <img src="/cat.svg" alt="" width="72" height="64">
+            <h3>Message sent!</h3>
+            <p>It’s in my family’s inbox. Thanks for looking out for me.</p>
+            <button id="another" type="button">Send an update</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="wordmark" href="#top"><img src="/cat.svg" width="32" height="28" alt="">The Cat Post</a>
+    <a href="/owner">Owner sign in</a>
+  </footer>
+</body>
+</html>

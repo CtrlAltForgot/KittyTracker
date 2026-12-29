@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#f8f5ec" />
+    <title>KittyTracker · Private journal</title>
+    <link rel="stylesheet" href="/owner.css" />
+    <link rel="stylesheet" href="/map.css" />
+    <link rel="icon" href="/cat.svg" />
+    <script type="module" src="/owner.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><img width="48" height="48" src="/cat.svg" alt="" />KittyTracker</a>
+      <div class="row">
+        <a class="plain" href="/">Public page ↗</a><button id="logout" class="light" hidden>Sign out</button>
+      </div>
+    </header>
+    <main>
+      <section id="gate" hidden>
+        <form id="login" class="panel">
+          <img width="120" height="120" src="/cat.svg" alt="" />
+          <div class="eyebrow">For my human</div>
+          <h1>Owner sign-in</h1>
+          <p>Sign in to see private sightings, check messages and edit the public page.</p>
+          <label
+            >Owner password<input
+              type="password"
+              required
+              name="password"
+              autocomplete="current-password"
+              maxlength="256"
+          /></label>
+          <button>Open my journal</button>
+        </form>
+      </section>
+      <div id="app" hidden>
+        <nav aria-label="Owner tools"></nav>
+        <div id="content"></div>
+      </div>
+      <p id="loading" role="status">Opening the journal…</p>
+    </main>
+    <dialog id="pin">
+      <form id="log">
+        <div class="row apart">
+          <h2>Log a sighting</h2>
+          <button class="light" id="cancel" type="button">Close</button>
+        </div>
+        <p>
+          Use the pin and the time shown under your AirTag in Find My. Don’t use the time you opened the app.
+        </p>
+        <label
+          >Apple Maps link or coordinate pair <input id="paste" placeholder="Optional · latitude, longitude"
+        /></label>
+        <div class="two">
+          <label>Latitude<input name="lat" type="number" min="-90" max="90" step="any" required /></label>
+          <label>Longitude<input name="lon" type="number" min="-180" max="180" step="any" required /></label>
+        </div>
+        <label
+          >Sighting time in this browser’s time zone<input name="time" type="datetime-local" required
+        /></label>
+        <label
+          >Estimated accuracy radius in metres<input
+            name="accuracy"
+            type="number"
+            min="1"
+            max="5000"
+            value="50"
+            required
+        /></label>
+        <p id="logError" role="alert"></p>
+        <button>Save private sighting</button>
+      </form>
+    </dialog>
+    <output id="notice" aria-live="polite" hidden></output>
+  </body>
+</html>

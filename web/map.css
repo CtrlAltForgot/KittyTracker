@@ -1,0 +1,126 @@
+.ktm-map {
+  --paper: #fffdf7;
+  --ink: #1f3933;
+  --edge: #1d463227;
+  --float: 0 2px 7px #1c392c17;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(270px,1fr) auto;
+  height: 100%;
+  min-height: clamp(330px, 44vh, 420px);
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  border: 1px solid var(--edge);
+  border-radius: 19px;
+  background: #edf1e7;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+}
+.ktm-map, .ktm-map * { box-sizing: border-box }
+.ktm-map [hidden] { display: none !important }
+.ktm-map .ktm-tiles, .ktm-map .ktm-plot {
+  position: absolute;
+  inset: 0;
+  grid-area: 1/1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.ktm-map .ktm-tiles { pointer-events: none; filter: saturate(.7) }
+.ktm-map .ktm-tiles img {
+  position: absolute; inset: 0 auto auto 0; display: block;
+  width: 256px; height: 256px; max-width: none; max-height: none;
+  transform-origin: 0 0;
+  border: none; border-radius: 0;
+}
+.ktm-map .ktm-plot {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.ktm-map .ktm-plot:active { cursor: grabbing }
+.ktm-map .ktm-plot:focus-visible { outline: 2px solid #277354; outline-offset: -4px }
+.ktm-map:has(.ktm-plot:focus-visible)::before {
+  content: '+'; z-index: 1; pointer-events: none; grid-area: 1 / 1;
+  font: 23px/1 sans-serif; color: var(--ink); text-shadow: 0 0 3px white; place-self: center;
+}
+.ktm-map .ktm-layers, .ktm-map .ktm-controls {
+  position: relative; display: flex; grid-area: 1 / 1;
+  isolation: isolate; gap: 6px; margin: 12px;
+}
+.ktm-map .ktm-layers { place-self: start }
+.ktm-map .ktm-controls {
+  place-self: start end; flex-direction: column; gap: 0; overflow: hidden;
+  background: var(--paper); box-shadow: var(--float); border-radius: 13px; border: 1px solid var(--edge);
+}
+.ktm-map .ktm-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; gap: 6px; min-width: 40px; width: auto; min-height: 40px; height: auto;
+  margin: 0; padding: 0 12px; border: 1px solid var(--edge); border-radius: 13px;
+  cursor: pointer; font: inherit; font-size: 12px; font-weight: 700;
+  white-space: nowrap; text-transform: none; letter-spacing: 0;
+  background: var(--paper); box-shadow: var(--float); color: var(--ink);
+  transition: background .15s ease;
+}
+.ktm-map .ktm-button svg { flex: none; width: 18px; height: 18px; margin: 0 }
+.ktm-map .ktm-controls .ktm-button, .ktm-map .ktm-detail .ktm-button { border: 0; box-shadow: none; padding: 0 }
+.ktm-map .ktm-controls .ktm-button { border-radius: 0 }
+.ktm-map .ktm-controls .ktm-button + .ktm-button { border-top: 1px solid var(--edge) }
+.ktm-map .ktm-button:disabled { opacity: .36; cursor: default }
+.ktm-map .ktm-button:hover:enabled { background: #f8e9d8; transform: none }
+.ktm-map .ktm-button:focus-visible { outline: 2px solid #ef752f; outline-offset: -4px }
+.ktm-map .ktm-button[aria-pressed=true], .ktm-map .ktm-ask .ktm-button:last-child {
+  background: var(--ink); color: var(--paper);
+}
+.ktm-map .ktm-empty {
+  z-index: 1; grid-area: 1/1; place-self: center;
+  max-width: min(245px, 62%); padding: 12px 14px; border-radius: 15px;
+  background: #fffdf7ee; font-size: 14px; font-weight: 600; text-align: center;
+  pointer-events: none;
+}
+.ktm-map .ktm-credit, .ktm-map .ktm-scale {
+  z-index: 1; grid-area: 1/1; font: 11px/1.4 system-ui,sans-serif; color: #143829;
+  background: #fffdf7ed;
+}
+.ktm-map .ktm-credit { place-self: end; padding: 3px 7px; text-decoration: underline; border-radius: 8px 0 0 }
+.ktm-map .ktm-scale {
+  place-self: end start; margin: 8px 12px; white-space: nowrap; text-align: center;
+  border: solid var(--ink); border-width: 0 1.5px 2px; pointer-events: none;
+}
+.ktm-map .ktm-detail {
+  z-index: 1; grid-area: 2/1; display: flex; align-items: center;
+  gap: 8px; min-height: 62px; padding: 6px 8px; border-top: 1px solid var(--edge);
+  background: var(--paper);
+}
+.ktm-map .ktm-info { flex: 1; min-width: 0; text-align: center; overflow-wrap: anywhere }
+.ktm-map .ktm-headline { display: block; font-size: 14px; letter-spacing: -.015em; font-weight: 700 }
+.ktm-map .ktm-body { display: block; margin-top: 3px; font-size: 12px; color: #536960; font-variant-numeric: tabular-nums }
+.ktm-map .ktm-consent {
+  z-index: 4; grid-area: 1/1; position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  padding: 18px; text-align: center; background: #fffdf7f7;
+}
+.ktm-map .ktm-title { font-size: 16px }
+.ktm-map .ktm-text { max-width: 345px; margin: 8px 0 16px; font-size: 14px; color: #436055 }
+.ktm-map .ktm-ask { display: flex; gap: 8px }
+@container (max-width: 355px) {
+  .ktm-map .ktm-layers, .ktm-map .ktm-controls { margin: 8px }
+  .ktm-map .ktm-layers .ktm-button { padding: 0 9px; gap: 4px }
+  .ktm-map .ktm-detail { padding-inline: 2px; gap: 2px }
+  .ktm-map .ktm-headline { font-size: 13px }
+}
+@container (max-width: 255px) {
+  .ktm-map .ktm-layers svg { display: none }
+  .ktm-map .ktm-credit { font-size: 10px }
+  .ktm-map .ktm-scale { margin-bottom: 30px }
+}
