@@ -8,6 +8,7 @@ import { check } from './validate.mjs'
 
 const web = fileURLToPath(new URL('./web/', import.meta.url))
 const types = {
+  '.webmanifest': 'application/manifest+json',
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css',
   '.js': 'text/javascript',

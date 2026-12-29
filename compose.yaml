@@ -3,6 +3,7 @@ services:
     build: .
     image: kittytracker:local
     container_name: kittytracker
+    network_mode: bridge
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

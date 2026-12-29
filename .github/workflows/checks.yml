@@ -20,7 +20,7 @@ jobs:
       - run: npm ci
       - run: npm test
   iphone:
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -30,4 +30,14 @@ jobs:
         run: |
           xcodebuild -project ios/KittyTracker.xcodeproj -scheme KittyTracker \
             -destination 'generic/platform=iOS' -configuration Release \
-            CODE_SIGNING_ALLOWED=NO build
+            -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned device build for local signing
+        run: |
+          mkdir Payload
+          cp -R DerivedData/Build/Products/Release-iphoneos/KittyTracker.app Payload/
+          ditto -c -k --keepParent Payload KittyTracker-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KittyTracker-unsigned
+          path: KittyTracker-unsigned.ipa
+          retention-days: 14

@@ -1,0 +1,12 @@
+{
+  "name": "KittyTracker",
+  "short_name": "KittyTracker",
+  "id": "/owner",
+  "start_url": "/owner",
+  "display": "standalone",
+  "background_color": "#f8f5ec",
+  "theme_color": "#193932",
+  "icons": [
+    {"src": "/paw.png", "sizes": "1024x1024", "type": "image/png"}
+  ]
+}

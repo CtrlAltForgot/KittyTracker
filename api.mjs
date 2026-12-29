@@ -1,3 +1,4 @@
+import { subscription } from './webpush.mjs'
 import sharp from 'sharp'
 import QRCode from 'qrcode'
 import { digest, secret, DAY } from './store.mjs'
@@ -108,7 +109,26 @@ export function api(store) {
       limit('intake', 180, 1)
     } else
       check(one('SELECT hash FROM sessions WHERE hash=? AND expires>?', key, t), 'Sign in to continue.', 401)
-    if (read && path === '/api/dashboard') return store.dashboard()
+    if (read && path === '/api/dashboard')
+      return { ...store.dashboard(), webPush: store.browserPush.status(key) }
+    if (post && path === '/api/webpush') {
+      if (b.disable) store.browserPush.remove(key)
+      else {
+        const entry = subscription(b.subscription)
+        check(entry, 'Unsupported push provider or subscription.')
+        store.browserPush.register(key, entry)
+      }
+      return ok
+    }
+    if (post && path === '/api/webpush/test') {
+      limit('push-test:' + key, 4, 5)
+      check(
+        await store.browserPush.send(key, 'KittyTracker test', 'Notifications are enabled on this device.'),
+        'Could not send. Enable alerts again on this device.',
+        502,
+      )
+      return ok
+    }
     if (read && path === '/api/qr') {
       qr ??= await QRCode.toBuffer(origin + '/#found', { width: 800, errorCorrectionLevel: 'Q', margin: 4 })
       return { binary: qr, type: 'image/png' }

@@ -1,3 +1,4 @@
+import { alerts } from './webpush.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { createHash, randomBytes, timingSafeEqual, scrypt } from 'node:crypto'
 import { promisify } from 'node:util'
@@ -48,6 +49,7 @@ export async function openStore(dir, origin, provider = delivery, now = Date.now
     CREATE TABLE IF NOT EXISTS photos (id INTEGER PRIMARY KEY, jpg BLOB);
     UPDATE posts SET state='Check X' WHERE state='Sending';
   `)
+  const browserPush = alerts(db, origin, provider.webpush)
   function get(name, fallback = null) {
     const row = one('SELECT value FROM config WHERE name=?', name)
     return row ? JSON.parse(row.value) : fallback
@@ -116,6 +118,7 @@ export async function openStore(dir, origin, provider = delivery, now = Date.now
     }
   }
   async function notify(title, body) {
+    await browserPush.broadcast(title, body, now())
     if (!provider.pushReady()) return
     for (const { device } of all(
       'SELECT device FROM sessions WHERE device IS NOT NULL AND expires>?',
@@ -228,6 +231,7 @@ export async function openStore(dir, origin, provider = delivery, now = Date.now
   }
   return {
     db,
+    browserPush,
     get,
     set,
     run,

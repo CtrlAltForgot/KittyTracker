@@ -379,8 +379,12 @@ function settings() {
   ${button('locate', 'Use this device’s location')}
   ${input('radius', 'Radius in metres', s.home?.radius ?? 100, 'number', 'min="20" max="2000" required')}
   <div class="row"><button>Save home</button>${s.home ? button('clearHome', 'Clear home') : ''}</div></form>
-  <form class="panel" id="alerts"><h2>Alerts</h2>
-  <p>${pushReady ? pushDevices + ' Apple push devices registered.' : 'Push isn’t configured. You’ll see alerts on the map when you open the dashboard.'}</p>
+  <div class="panel"><h2>Home Screen alerts</h2>
+  <p>On iPhone, open this dashboard in Safari, choose Share → Add to Home Screen, then open the new icon and sign in.</p>
+  <p>Enable alerts here for finder messages and check-ins. Web alerts last until you sign out or your 14-day session expires.</p>
+  <div class="row">${data.webPush?.active ? button('pushTest', 'Send test alert') + button('pushOff', 'Disable', 'danger') : button('pushOn', 'Enable on this device', 'warm')}</div></div>
+  <form class="panel" id="alerts"><h2>Alert rules</h2>
+  <p>${pushReady ? pushDevices + ' Apple push devices registered.' : 'Native push is off. Home Screen alerts work independently.'}</p>
   ${minutes('staleMinutes', 'No new sightings for this many minutes')}
   ${minutes('stillMinutes', 'Reports in one area over this many minutes')}
   ${minutes('awayMinutes', 'No reported return after this many minutes')}
@@ -421,6 +425,30 @@ function settings() {
         )
       }),
   )
+  action('pushOn', async () => {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
+      throw Error('Open the dashboard from your Home Screen to enable notifications.')
+    const permission = await Notification.requestPermission()
+    if (permission !== 'granted') throw Error('Allow notifications for KittyTracker in device settings.')
+    await navigator.serviceWorker.register('/worker.js', { scope: '/owner' })
+    const reg = await navigator.serviceWorker.ready
+    const base = data.webPush.publicKey.replace(/-/g, '+').replace(/_/g, '/')
+    const key = Uint8Array.from(atob(base), (c) => c.charCodeAt(0))
+    const previous = await reg.pushManager.getSubscription()
+    if (previous) await previous.unsubscribe()
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
+    await save('webpush', { subscription: sub.toJSON() }, 'Alerts enabled. Send a test to check delivery.')
+  })
+  action('pushOff', async () => {
+    await save('webpush', { disable: true }, 'Alerts disabled')
+    const reg = await navigator.serviceWorker?.getRegistration('/owner')
+    const sub = await reg?.pushManager.getSubscription()
+    await sub?.unsubscribe()
+  })
+  action('pushTest', async () => {
+    await api('webpush/test', {})
+    toast('Test alert sent')
+  })
   action('alerts', (f) => {
     const b = getForm(f)
     for (const k of ['staleMinutes', 'stillMinutes', 'awayMinutes']) b[k] = +b[k]
