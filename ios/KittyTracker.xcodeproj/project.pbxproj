@@ -1,0 +1,195 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA00000000000000000000C8 /* DiaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000064 /* DiaryView.swift */; };
+		AA00000000000000000000C9 /* KittyTrackerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000065 /* KittyTrackerApp.swift */; };
+		AA00000000000000000000CA /* ManageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000066 /* ManageView.swift */; };
+		AA00000000000000000000CB /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000067 /* Models.swift */; };
+		AA00000000000000000000CC /* PinEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000068 /* PinEditor.swift */; };
+		AA00000000000000000000CD /* Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000069 /* Service.swift */; };
+		AA00000000000000000000CE /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006A /* Session.swift */; };
+		AA00000000000000000000CF /* Shortcut.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006B /* Shortcut.swift */; };
+		AA00000000000000000000D0 /* TrailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006C /* TrailView.swift */; };
+		AA00000000000000000000D1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006D /* Assets.xcassets */; };
+		AA00000000000000000000D2 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000006E /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA0000000000000000000064 /* DiaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaryView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000065 /* KittyTrackerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KittyTrackerApp.swift; sourceTree = "<group>"; };
+		AA0000000000000000000066 /* ManageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManageView.swift; sourceTree = "<group>"; };
+		AA0000000000000000000067 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		AA0000000000000000000068 /* PinEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinEditor.swift; sourceTree = "<group>"; };
+		AA0000000000000000000069 /* Service.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Service.swift; sourceTree = "<group>"; };
+		AA000000000000000000006A /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		AA000000000000000000006B /* Shortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shortcut.swift; sourceTree = "<group>"; };
+		AA000000000000000000006C /* TrailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailView.swift; sourceTree = "<group>"; };
+		AA000000000000000000006D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA000000000000000000006E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		AA000000000000000000006F /* KittyTracker.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KittyTracker.entitlements; sourceTree = "<group>"; };
+		AA0000000000000000000001 /* KittyTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KittyTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA0000000000000000000008 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA0000000000000000000003 = {isa = PBXGroup; children = (
+				AA0000000000000000000004 /* KittyTracker */,
+				AA0000000000000000000005 /* Products */,
+			); sourceTree = "<group>"; };
+		AA0000000000000000000004 /* KittyTracker */ = {isa = PBXGroup; children = (
+				AA0000000000000000000064 /* DiaryView.swift */,
+				AA0000000000000000000065 /* KittyTrackerApp.swift */,
+				AA0000000000000000000066 /* ManageView.swift */,
+				AA0000000000000000000067 /* Models.swift */,
+				AA0000000000000000000068 /* PinEditor.swift */,
+				AA0000000000000000000069 /* Service.swift */,
+				AA000000000000000000006A /* Session.swift */,
+				AA000000000000000000006B /* Shortcut.swift */,
+				AA000000000000000000006C /* TrailView.swift */,
+				AA000000000000000000006D /* Assets.xcassets */,
+				AA000000000000000000006E /* PrivacyInfo.xcprivacy */,
+				AA000000000000000000006F /* KittyTracker.entitlements */,
+			); path = KittyTracker; sourceTree = "<group>"; };
+		AA0000000000000000000005 /* Products */ = {isa = PBXGroup; children = (
+				AA0000000000000000000001 /* KittyTracker.app */,
+			); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA0000000000000000000006 /* KittyTracker */ = {isa = PBXNativeTarget; buildConfigurationList = AA000000000000000000000B /* Build configuration list for PBXNativeTarget "KittyTracker" */; buildPhases = (
+				AA0000000000000000000007 /* Sources */,
+				AA0000000000000000000008 /* Frameworks */,
+				AA0000000000000000000009 /* Resources */,
+			); buildRules = (); dependencies = (); name = KittyTracker; productName = KittyTracker; productReference = AA0000000000000000000001 /* KittyTracker.app */; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA0000000000000000000002 /* Project object */ = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { AA0000000000000000000006 = { CreatedOnToolsVersion = 16.0; SystemCapabilities = { com.apple.Push = { enabled = 1; }; }; }; }; }; buildConfigurationList = AA000000000000000000000A /* Build configuration list for PBXProject "KittyTracker" */; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = AA0000000000000000000003; productRefGroup = AA0000000000000000000005 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (
+				AA0000000000000000000006 /* KittyTracker */,
+			); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA0000000000000000000009 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				AA00000000000000000000D1 /* Assets.xcassets in Resources */,
+				AA00000000000000000000D2 /* PrivacyInfo.xcprivacy in Resources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA0000000000000000000007 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				AA00000000000000000000C8 /* DiaryView.swift in Sources */,
+				AA00000000000000000000C9 /* KittyTrackerApp.swift in Sources */,
+				AA00000000000000000000CA /* ManageView.swift in Sources */,
+				AA00000000000000000000CB /* Models.swift in Sources */,
+				AA00000000000000000000CC /* PinEditor.swift in Sources */,
+				AA00000000000000000000CD /* Service.swift in Sources */,
+				AA00000000000000000000CE /* Session.swift in Sources */,
+				AA00000000000000000000CF /* Shortcut.swift in Sources */,
+				AA00000000000000000000D0 /* TrailView.swift in Sources */,
+			); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA0000000000000000000014 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			}; name = Debug; };
+		AA0000000000000000000015 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			}; name = Release; };
+		AA0000000000000000000016 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = KittyTracker/KittyTracker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = KittyTracker;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.KittyTracker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			}; name = Debug; };
+		AA0000000000000000000017 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = KittyTracker/KittyTracker.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = KittyTracker;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", );
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.KittyTracker;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			}; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA000000000000000000000A /* Build configuration list for PBXProject "KittyTracker" */ = {isa = XCConfigurationList; buildConfigurations = (
+				AA0000000000000000000014 /* Debug */,
+				AA0000000000000000000015 /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		AA000000000000000000000B /* Build configuration list for PBXNativeTarget "KittyTracker" */ = {isa = XCConfigurationList; buildConfigurations = (
+				AA0000000000000000000016 /* Debug */,
+				AA0000000000000000000017 /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = AA0000000000000000000002 /* Project object */;
+}
