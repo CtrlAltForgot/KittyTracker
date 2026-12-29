@@ -21,3 +21,6 @@ credentials/
 *.csv
 *.backup
 bootstrap.txt
+collar.json
+receipt.json
+.receipt-*

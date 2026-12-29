@@ -45,6 +45,8 @@ The named volume mounted at /data stores the SQLite database, login material, pr
 
 ## Optional location input
 
+**Collar history adapter** · [Private setup and limitations](COLLAR.md). A separate local command can copy one AirTag's existing sightings from authorized Find My Tracker SQLite history. It defaults to off and needs no Apple credentials. It cannot retrieve sightings from Apple.
+
 **Settings → Generate input key** creates a write-only secret. It can add arbitrary observations that affect alerts and publishing. Give it only to a trusted source, and rotate it if exposed. An iPhone Shortcut can accept a shared destination, extract its latitude and longitude, prompt for the original observation time and accuracy, and send JSON with **Get Contents of URL**. Verify that the shared pin represents the item. Do not use the phone’s current location as the cat’s position.
 
 An authorized GPS tracker or adapter can use this same contract without another KittyTracker container. No particular vendor integration is assumed. POST to /api/ingest with Content-Type application/json and Authorization Bearer followed by the input key. Send one object or a points array of up to 1,000 objects. The time must be Unix milliseconds within the past year. These illustrative values are synthetic.
