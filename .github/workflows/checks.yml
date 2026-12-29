@@ -1,0 +1,33 @@
+name: KittyTracker checks
+on:
+  push:
+    branches: [main]
+    paths: ['*.mjs', 'test/**', 'package*.json', 'ios/**', 'web/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile for iPhone without signing or accessing personal data
+        run: |
+          xcodebuild -project ios/KittyTracker.xcodeproj -scheme KittyTracker \
+            -destination 'generic/platform=iOS' -configuration Release \
+            CODE_SIGNING_ALLOWED=NO build
