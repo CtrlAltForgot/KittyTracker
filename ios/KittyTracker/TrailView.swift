@@ -43,7 +43,7 @@ struct TrailView: View {
 
     private var reportList: some View {
         let rows = reports
-        List {
+        return List {
             Section {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
